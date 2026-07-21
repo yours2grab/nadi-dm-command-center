@@ -57,7 +57,7 @@ For a chosen thread:
 2. **Detect stage** — map the last few messages to a board stage, then to its rung via `config.stage_rung_map`.
 3. **Draft the next legal move only** from `references/dm-flow.md`, filling variables from the thread. **Never skip a level** (no L3 problem question before an L2 answer exists; no offer before they name the gap). If the thread is stuck (deep, no gap named), draft a reset question, not a pitch.
 4. Draft in Virgil's **voice rules** (no dashes, no "actually", no banned words, short, warm). Present the draft, invite edits.
-5. **On explicit approval only:** `set_chat_draft` (compose) → `set_connection_note` (append `[YYYY-MM-DD] {stage} — {one-line summary}`) → update `data/ledger.json` (upsert: threadKey, name, stage, next_action, due_date = today + `config.follow_up_slas_days[stage]`, temperature, last_seen). Reply: "Drafted. Follow-up logged for {date}. Next?" No Kondo reminder unless he asked for one.
+5. **On explicit approval only:** `set_chat_draft` (compose) → `set_connection_note` (append `[YYYY-MM-DD] {stage} — {one-line summary}`) → update `data/ledger.json` (upsert: threadKey, name, stage, next_action, due_date = today + `config.follow_up_slas_days[stage]`, temperature, last_seen). **Missing-key guard:** if `stage` has no entry in `config.follow_up_slas_days` (never assume every board stage is mapped), default the SLA to 3 days rather than producing a NaN/blank due date. Reply: "Drafted. Follow-up logged for {date}. Next?" No Kondo reminder unless he asked for one.
 
 ### Mode 4 — CHAT / ASK (conversational, read-only, never writes)
 Route by question type:

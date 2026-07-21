@@ -51,7 +51,8 @@
     "Problem Found": 3,
     "Offer Out": 3,
     "Marinating": 3,
-    "Call/Closed": 0
+    "Call/Closed": 0,
+    "Disqualified": 0
   },
 
   "icp_tiers": {
@@ -68,8 +69,8 @@
   "kondo": {
     "unread_view": "UNREAD",
     "reminder_inbox": "reminder",
-    "reminder_view": "EVERYTHING",
-    "_reminder_note": "EVERYTHING (WITH_ARCHIVED was renamed). Archived/snoozed reminders are hidden by default; never say 'no reminders' without this view.",
+    "reminder_view": "WITH_ARCHIVED",
+    "_reminder_note": "WITH_ARCHIVED is the live list_inbox view value that includes archived/snoozed items in addition to non-archived. Snoozed reminders are archived and hidden by default; never say 'no reminders' without this view.",
     "empty_read_fallback": "If read_chat returns empty messages, ALWAYS call load_chat for that thread immediately, then read_chat again.",
     "writes_allowed": ["set_chat_draft", "set_connection_note"],
     "_writes_note": "set_chat_reminder is NOT allowed by default — it auto-archives the thread and drains the pipeline. Use it ONLY if Virgil explicitly asks to set a Kondo reminder for a specific thread. Follow-ups live in data/ledger.json instead."
