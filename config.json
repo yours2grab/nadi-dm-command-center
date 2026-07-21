@@ -1,0 +1,87 @@
+{
+  "_note": "Config-lock: every number, label, threshold, and path lives here. SKILL.md contains no magic numbers.",
+
+  "board_stages": [
+    "Connected",
+    "Opened",
+    "In Conversation",
+    "Problem Found",
+    "Offer Out",
+    "Call/Closed",
+    "Marinating",
+    "Disqualified"
+  ],
+
+  "stage_rung_map": {
+    "Connected": "Open (entrance: one-on-one or a cohort?)",
+    "Opened": "Warm-up (L1 surface question)",
+    "In Conversation": "Go deeper (L2, ask permission) then Diagnose (L3, name the gap)",
+    "Problem Found": "Offer help then send the doc",
+    "Offer Out": "Anchor the cost then book / or Marinate nudge",
+    "Call/Closed": "Confirm + logistics",
+    "Marinating": "One warm nudge line",
+    "Disqualified": "Clean exit line"
+  },
+
+  "ready5_weights": {
+    "temperature": 3,
+    "stage_progress": 3,
+    "staleness": 2,
+    "icp_tier": 2,
+    "_temperature_scale": { "hot": 3, "warm": 2, "neutral": 1, "cold": 0 },
+    "_stage_progress_scale": {
+      "Problem Found": 3,
+      "In Conversation": 3,
+      "Offer Out": 2,
+      "Opened": 1,
+      "Connected": 1,
+      "Marinating": 0,
+      "Disqualified": 0
+    },
+    "_icp_tier_scale": { "T1": 3, "T2": 2, "T3": 1, "unknown": 0 }
+  },
+
+  "ready5_cap": 5,
+  "staleness_window_days": { "min": 2, "max": 7 },
+
+  "follow_up_slas_days": {
+    "Connected": 3,
+    "Opened": 3,
+    "In Conversation": 4,
+    "Problem Found": 3,
+    "Offer Out": 3,
+    "Marinating": 3,
+    "Call/Closed": 0
+  },
+
+  "icp_tiers": {
+    "T1": "10k+ followers AND email newsletter AND sells paid course/cohort AND runs a webinar/launch (real offer link). The buyer.",
+    "T2": "Qualify the post topic (email/webinars/AI tools/pricing/creator economy/lifestyle-entrepreneur), not the person.",
+    "T3": "Creators whose audience is course/cohort sellers (not students/job-seekers), 10k-50k followers, actively posting.",
+    "_source": "vault LinkedIn strategy — DAILY-SYSTEM.md (ICP QUALIFICATION)"
+  },
+
+  "weekly_targets": { "qualified_convos": { "min": 3, "max": 5 } },
+
+  "limits": { "max_threads_per_session": 15, "max_list_calls": 2 },
+
+  "kondo": {
+    "unread_view": "UNREAD",
+    "reminder_inbox": "reminder",
+    "reminder_view": "EVERYTHING",
+    "_reminder_note": "EVERYTHING (WITH_ARCHIVED was renamed). Archived/snoozed reminders are hidden by default; never say 'no reminders' without this view.",
+    "empty_read_fallback": "If read_chat returns empty messages, ALWAYS call load_chat for that thread immediately, then read_chat again.",
+    "writes_allowed": ["set_chat_draft", "set_connection_note"],
+    "_writes_note": "set_chat_reminder is NOT allowed by default — it auto-archives the thread and drains the pipeline. Use it ONLY if Virgil explicitly asks to set a Kondo reminder for a specific thread. Follow-ups live in data/ledger.json instead."
+  },
+
+  "paths": {
+    "ledger": ".claude/skills/nadi/data/ledger.json",
+    "dm_flow": ".claude/skills/nadi/references/dm-flow.md",
+    "ranking": ".claude/skills/nadi/references/ranking.md",
+    "spec_product": "Projects/Virgil Agency/Project ideas/Nadi/Nadi — Product.md",
+    "spec_command_center": "Projects/Virgil Agency/Project ideas/Nadi/Nadi — Command Center.md",
+    "spec_dm_training": "Projects/Virgil Agency/Project ideas/Nadi/Nadi — DM Training.md",
+    "_vault_root": "/Users/virgilbrewster/My Drive/Virgil Brain"
+  }
+}
